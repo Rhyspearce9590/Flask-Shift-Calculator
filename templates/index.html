@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shift &amp; Overtime Calculator</title>
+</head>
+<body>
+    <h1>Shift &amp; Overtime Calculator</h1>
+
+    <form method="POST">
+        <div>
+            <label for="hourly_rate">Base Hourly Rate (£)</label>
+            <input type="number" id="hourly_rate" name="hourly_rate" step="0.01" min="0" value="15.00" required>
+        </div>
+        <div>
+            <label for="gross_hours">Gross Clocked Hours</label>
+            <input type="number" id="gross_hours" name="gross_hours" step="0.25" min="0" value="45.5" required>
+        </div>
+        <div>
+            <label for="unpaid_breaks">Unpaid Break Hours</label>
+            <input type="number" id="unpaid_breaks" name="unpaid_breaks" step="0.25" min="0" value="2.5" required>
+        </div>
+        <div>
+            <label for="shift_allowance">Shift Allowance (£/hr) </label>
+            <input type="number" id="shift_allowance" name="shift_allowance" step="0.01" min="0" value="2.00">
+        </div>
+
+        <button type="submit">Calculate Pay</button>
+    </form>
+
+    {% if result %}
+    <h2> Pay Breakdown </h2>
+    <ul>
+        <li>Net Paid Hours: {{ "%.2f"|format(result.net_hrs) }} hrs</li>
+        <li>Regular Pay: £{{ "%.2f"|format(result.reg_pay) }}</li>
+        <li>Overtime Pay: £{{ "%.2f"|format(result.ot_pay) }}</li>
+        <li><strong>Total Pay: £{{ "%.2f"|format(result.total_pay) }}</strong></li>
+    </ul>
+    {% endif %}
+</body>
+</html>
