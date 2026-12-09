@@ -1,0 +1,118 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  background-color: #f6f8fa;
+  color: #1f2328;
+}
+
+h1, h2 {
+  margin-top: 0;
+}
+
+form, .total-pay-banner, .breakdown-card, .history-section {
+  background: #ffffff;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #c5cdd6;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  padding: 0.55rem 1rem;
+  font-size: 0.95rem;
+}
+
+button[type="submit"] {
+  background-color: #1f6feb;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+button[type="submit"]:hover {
+  background-color: #1a5cc4;
+}
+
+.total-pay-banner {
+  background-color: #eef6ff;
+  border-color: #79c0ff;
+  text-align: center;
+}
+
+.total-pay-label {
+  margin: 0;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #0969da;
+  font-weight: 700;
+}
+
+.total-pay-amount {
+  margin: 0.25rem 0 0;
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #0550ae;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: left;
+  padding: 0.6rem 0.7rem;
+  border-bottom: 1px solid #d8dee4;
+  white-space: nowrap;
+}
+
+th {
+  background-color: #f6f8fa;
+  font-weight: 600;
+}
+
+.delete-btn {
+  background-color: #cf222e;
+  color: #ffffff;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.85rem;
+}
+
+.delete-btn:hover {
+  background-color: #a40e26;
+}
