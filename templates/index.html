@@ -29,13 +29,18 @@
         <button type="submit">Calculate Pay</button>
     </form>
 
-    {% if result %}
+    {% if latest_entry %}
+        <section class="total-pay-banner">
+            <p>Total Pay</p>
+            <p class="total-pay-amount">£{{ "%.2f"|format(latest_entry["total_pay"]) }}</p>
+        </section>
+
     <h2> Pay Breakdown </h2>
     <ul>
-        <li>Net Paid Hours: {{ "%.2f"|format(result.net_hrs) }} hrs</li>
-        <li>Regular Pay: £{{ "%.2f"|format(result.reg_pay) }}</li>
-        <li>Overtime Pay: £{{ "%.2f"|format(result.ot_pay) }}</li>
-        <li><strong>Total Pay: £{{ "%.2f"|format(result.total_pay) }}</strong></li>
+        <li>Net Paid Hours: {{ "%.2f"|format(latest_entry["net_hours"]) }} hrs</li>
+        <li>Regular Pay: £{{ "%.2f"|format(latest_entry["regular_pay"]) }}</li>
+        <li>Overtime Pay: £{{ "%.2f"|format(latest_entry["overtime_pay"]) }}</li>
+        <li><strong>Total Pay: £{{ "%.2f"|format(latest_entry["total_pay"]) }}</strong></li>
     </ul>
     {% endif %}
 </body>
