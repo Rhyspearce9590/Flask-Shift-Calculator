@@ -65,3 +65,7 @@ def get_all_shift_entries():
         "SELECT * FROM shift_entries ORDER BY id DESC"
     ).fetchall()
   return rows
+
+def delete_shift_entry(entry_id):
+  with get_connection() as conn:
+    conn.execute("DELETE FROM shift_entries WHERE id = ?", (entry_id,))

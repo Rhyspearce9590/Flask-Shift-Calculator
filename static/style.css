@@ -116,3 +116,13 @@ th {
 .delete-btn:hover {
   background-color: #a40e26;
 }
+
+.flash-error {
+  background-color: #ffebe9;
+  border: 1px solid #ff8182;
+  color: #cf222e;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
