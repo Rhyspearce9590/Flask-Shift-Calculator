@@ -1,10 +1,46 @@
-from flask import Flask
+from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
-@app.route("/")
+def calculate_pay(hourly_rate, gross_hours, unpaid_break_hours, shift_allowance=0.0):
+    net_hours = gross_hours - unpaid_break_hours
+    standard_limit = 40.0
+    effective_rate = hourly_rate + shift_allowance
+
+    if net_hours > standard_limit:
+        regular_pay = standard_limit * effective_rate
+        overtime_hours = net_hours - standard_limit
+        overtime_pay = overtime_hours * (effective_rate * 1.5)
+        total_pay = regular_pay * overtime_pay
+    else:
+        regular_pay = net_hours * effective_rate
+        overtime_pay = 0.0
+        total_pay = regular_pay
+
+    return net_hours, regular_pay, overtime_pay, total_pay
+
+@app.route("/", methods=["GET", "POST"])
 def home():
-    return "<h1>Shift Calculator</h1><p>Flask is up and running.</p>"
+    result = None
+
+    if request.method == "POST":
+        hourly_rate = float(request.form["hourly_rate"])
+        gross_hours = float(request.form["gross_hours"])
+        unpaid_breaks = float(request.form["unpaid_breaks"])
+        shift_allowance = float(request.form.get("shift_allowance") or 0.0)
+
+        net_hrs, reg_pay, ot_pay, total_pay = calculate_pay(
+            hourly_rate, gross_hours, unpaid_breaks, shift_allowance
+        )
+
+        result = {
+            "net_hrs": net_hrs,
+            "reg_pay": reg_pay,
+            "ot_pay": ot_pay,
+            "total_pay": total_pay
+        }
+
+    return render_template("index.html", result=result)
 
 if __name__ == "__main__":
     app.run(debug=True, port=5050)
